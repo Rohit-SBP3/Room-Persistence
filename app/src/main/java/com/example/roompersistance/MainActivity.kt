@@ -15,6 +15,12 @@ import java.util.Date
 
 class MainActivity : AppCompatActivity() {
 
+    /* Migration in Room:-
+       when we do some changes in database it must be reflected to every user including the
+       old ones. so, that's why we use migration, when the old users update their app the db
+       also get updates to new version.
+    * */
+
     lateinit var contactDatabase: ContactDatabase
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -40,7 +46,7 @@ class MainActivity : AppCompatActivity() {
 
         GlobalScope.launch {
             contactDatabase.contactDao().insertContact(
-                Contact(0, "Rohit Singh", "8175867365",Date())
+                Contact(0, "Rohit Singh", "8175867365",Date(),1)
             )
         }
     }
