@@ -11,6 +11,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.room.Room
 import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
+import java.util.Date
 
 class MainActivity : AppCompatActivity() {
 
@@ -22,9 +23,14 @@ class MainActivity : AppCompatActivity() {
         setContentView(R.layout.activity_main)
 
         // This is not a good practice ; we use singleton instead.
-        contactDatabase = Room.databaseBuilder<ContactDatabase>(applicationContext,
+        /*contactDatabase = Room.databaseBuilder<ContactDatabase>(applicationContext,
             ContactDatabase::class.java,
-            "contactDB").build()
+            "contactDB").build()*/
+
+        contactDatabase = ContactDatabase.getDatabase(this)
+
+        // another instance of db to check its singleton behaviour
+        val database2 = ContactDatabase.getDatabase(this)
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
@@ -34,7 +40,7 @@ class MainActivity : AppCompatActivity() {
 
         GlobalScope.launch {
             contactDatabase.contactDao().insertContact(
-                Contact(0, "Rohit Singh", "8175867365")
+                Contact(0, "Rohit Singh", "8175867365",Date())
             )
         }
     }
