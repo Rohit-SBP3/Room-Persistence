@@ -7,6 +7,11 @@ import androidx.room.Insert
 import androidx.room.Query
 import androidx.room.Update
 
+/* DAO - Data access object:
+   1. Interface containing methods to access DB - CRUD Operations.
+   2. We can define multiple DAOs.
+* */
+
 @Dao
 interface ContactDAO {
 

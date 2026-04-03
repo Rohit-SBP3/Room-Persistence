@@ -15,6 +15,12 @@ import java.util.Date
 
 class MainActivity : AppCompatActivity() {
 
+    /* Room:-
+    1. Abstraction over SQLite.
+    2. Less Boilerplate code.
+    3. Compile time verification of SQL Queries.
+    * */
+
     /* Migration in Room:-
        when we do some changes in database it must be reflected to every user including the
        old ones. so, that's why we use migration, when the old users update their app the db
